@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing Dojo</title>
+<style>
+:root{--bg:#10182b;--panel:#1a2741;--panel2:#243657;--cyan:#71ddff;--pink:#d6a6ff;--text:#f5f7ff;--muted:#aab8d2;--line:#3a5278;--good:#83f0c2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#334d80 0,transparent 38%),linear-gradient(145deg,#0d1425,#172440);color:var(--text);font-family:system-ui,"Yu Gothic",Meiryo,sans-serif;min-height:100vh}
+main{max-width:1100px;width:94%;margin:28px auto 50px}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}.brand{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:.03em}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:16px}
+.card{background:linear-gradient(145deg,#1b2945ed,#15213aed);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 50px #0004}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:#0e192d;border:1px solid #2b4166;border-radius:14px;padding:10px;text-align:center}.stat small{display:block;color:var(--muted);font-size:12px}.stat b{font-size:25px;font-variant-numeric:tabular-nums}
+.stage{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:center;margin:16px 0}.mascot{height:220px;display:flex;align-items:end;justify-content:center;overflow:hidden}.mascot img{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 18px #050a1b99)}.speech{background:#edf5ff;color:#263b67;padding:12px 15px;border-radius:16px;font-weight:800;margin-bottom:12px;position:relative}.speech:after{content:"";position:absolute;left:24px;bottom:-9px;border-width:10px 10px 0 0;border-style:solid;border-color:#edf5ff transparent transparent transparent}
+.prompt{background:#0d172a;border:1px solid #3c5b8b;border-radius:16px;padding:20px;text-align:center;min-height:145px;display:flex;flex-direction:column;justify-content:center;gap:9px}.jp{font-size:clamp(28px,4vw,42px);font-weight:850}.roma{font-size:clamp(18px,2.8vw,25px);letter-spacing:.1em;color:var(--muted);overflow-wrap:anywhere}.roma .done{color:var(--good)}.roma .next{color:white;text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:5px}
+.entry{display:flex;gap:9px;margin-top:13px}.entry input{flex:1;min-width:0;background:#0c1629;border:1px solid #405d88;border-radius:12px;padding:13px;color:white;font:inherit;font-size:17px}.entry input:focus{outline:2px solid var(--cyan)}button{border:0;border-radius:12px;background:linear-gradient(100deg,#70dcff,#b8a2ff);color:#14213c;font-weight:850;font-size:15px;padding:12px 18px;cursor:pointer}button.secondary{background:#263958;color:white;border:1px solid #49648e}button:disabled{opacity:.45;cursor:not-allowed}.status{color:var(--good);min-height:25px;margin:10px 0 0;font-size:14px}.bar{height:7px;background:#0a1323;border-radius:99px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+.side h2{margin:0 0 12px;font-size:19px}.profile{display:flex;align-items:center;gap:12px;background:#0f1b30;border:1px solid #30486d;border-radius:15px;padding:10px}.avatar{width:76px;height:76px;object-fit:contain}.profile b{display:block}.profile small{color:var(--muted)}.rank{display:flex;justify-content:space-between;gap:8px;padding:11px 2px;border-bottom:1px solid #30415e}.rank:last-child{border:0}.rank span{color:var(--muted)}.note{font-size:12px;line-height:1.6;color:var(--muted)}.side button{width:100%;margin-top:10px}.bottom{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.bottom button{flex:1}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stage{grid-template-columns:110px 1fr}.mascot{height:170px}.card{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header class="head"><div><div class="brand">Typing <span>Dojo</span> ✦</div><div class="tag">タイピングで、もっと楽しく。</div></div><div class="tag">ONE MASCOT EDITION · 60秒チャレンジ</div></header>
+<div class="layout">
+<section class="card">
+<div class="stats">
+<div class="stat"><small>残り時間</small><b id="time">60</b></div>
+<div class="stat"><small>スコア</small><b id="score">0</b></div>
+<div class="stat"><small>正確率</small><b id="accuracy">100%</b></div>
+<div class="stat"><small>WPM</small><b id="wpm">0</b></div>
+</div>
+<div class="stage">
+<div class="mascot"><img src="images/mascot.png" alt="Typing Dojoの銀髪の猫モチーフちびキャラ"></div>
+<div>
+<div class="speech" id="speech">いっしょにがんばろう！</div>
+<div class="prompt"><div class="jp" id="jp">準備はいい？</div><div class="roma" id="roma">スタートを押してね</div></div>
+</div>
+</div>
+<div class="entry"><input id="typing" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここにローマ字を入力" disabled><button id="start">スタート</button></div>
+<div class="bar"><i id="progress"></i></div><div class="status" id="status">スタートを押すと60秒の練習が始まります。</div>
+<div class="bottom"><button class="secondary" id="reset">リセット</button><button class="secondary" id="clear">記録を消去</button></div>
+</section>
+<aside class="card">
+<h2>🐾 キャラクター</h2>
+<div class="profile"><img class="avatar" src="images/mascot.png" alt=""><div><b>メインキャラクター</b><small>銀髪ロング / 青い瞳<br>猫モチーフパーカー</small></div></div>
+<h2 style="margin-top:22px">🏆 このブラウザの記録</h2><div id="ranking"><p class="note">まだ記録がありません。最初の記録を作ろう！</p></div>
+<p class="note">記録はこのブラウザ内に保存されます。現時点では友達と共有するオンラインランキングではありません。</p>
+</aside>
+</div>
+</main>
+<script>
+(()=>{
+const words=[["青空","aozora"],["学校","gakkou"],["図書館","toshokan"],["音楽","ongaku"],["友達","tomodachi"],["練習","renshuu"],["朝ごはん","asagohan"],["自転車","jitensha"],["動物","doubutsu"],["旅行","ryokou"],["電車","densha"],["挑戦","chousen"],["桜","sakura"],["海辺","umibe"],["集中","shuuchuu"],["毎日","mainichi"],["未来","mirai"],["ゲーム","geemu"],["日本語","nihongo"],["太陽","taiyou"],["料理","ryouri"],["映画","eiga"],["星空","hoshizora"],["新しい","atarashii"],["ありがとう","arigatou"],["おはよう","ohayou"],["こんばんは","konbanwa"],["頑張ろう","ganbarou"],["楽しい","tanoshii"]];
+const $=id=>document.getElementById(id);let active=false,left=60,score=0,correct=0,errors=0,total=0,current=null,pos=0,tick=null,startAt=0,seen=[];
+function accuracy(){return total?Math.round(correct/total*100):100}
+function stats(){ $("time").textContent=left;$("score").textContent=score;$("accuracy").textContent=accuracy()+"%";let mins=Math.max((Date.now()-startAt)/60000,1/60);$("wpm").textContent=active?Math.round(correct/5/mins):Math.round(correct/5);}
+function next(){let pool=words.map((w,i)=>({w,i})).filter(x=>!seen.includes(x.i));if(!pool.length){seen=[];pool=words.map((w,i)=>({w,i}));}let x=pool[Math.floor(Math.random()*pool.length)];seen.push(x.i);current=x.w;pos=0;draw();}
+function draw(){$("jp").textContent=current[0];let s=current[1];$("roma").innerHTML='<span class="done">'+s.slice(0,pos)+'</span><span class="next">'+(s[pos]||"")+'</span><span>'+s.slice(pos+1)+'</span>';$("progress").style.width=(pos/s.length*100)+"%";}
+function start(){clearInterval(tick);active=true;left=60;score=correct=errors=total=0;seen=[];startAt=Date.now();$("typing").disabled=false;$("typing").value="";$("typing").focus();$("start").disabled=true;$("speech").textContent="いい調子！そのままいこう！";$("status").textContent="入力スタート！";next();stats();tick=setInterval(()=>{left--;stats();if(left<=0)finish();},1000);}
+function finish(){clearInterval(tick);active=false;$("typing").disabled=true;$("start").disabled=false;$("jp").textContent="終了！";$("roma").textContent="おつかれさま！";$("speech").textContent="よくがんばったね！";$("progress").style.width="0";let rec={score,accuracy:accuracy(),date:new Date().toLocaleDateString("ja-JP")};let r=[];try{r=JSON.parse(localStorage.getItem("dojoScores")||"[]")}catch{}r.push(rec);r.sort((a,b)=>b.score-a.score);localStorage.setItem("dojoScores",JSON.stringify(r.slice(0,10)));render();$("status").textContent="記録を保存したよ！もう一度挑戦してみよう。";stats();}
+function reset(){clearInterval(tick);active=false;left=60;score=correct=errors=total=0;$("typing").disabled=true;$("typing").value="";$("start").disabled=false;$("time").textContent="60";$("score").textContent="0";$("accuracy").textContent="100%";$("wpm").textContent="0";$("jp").textContent="準備はいい？";$("roma").textContent="スタートを押してね";$("speech").textContent="いっしょにがんばろう！";$("status").textContent="スタートを押すと60秒の練習が始まります。";$("progress").style.width="0";}
+function render(){let r=[];try{r=JSON.parse(localStorage.getItem("dojoScores")||"[]")}catch{}let root=$("ranking");root.replaceChildren();if(!r.length){let p=document.createElement("p");p.className="note";p.textContent="まだ記録がありません。最初の記録を作ろう！";root.append(p);return;}r.forEach((x,i)=>{let d=document.createElement("div");d.className="rank";let a=document.createElement("b");a.textContent=(i+1)+". "+x.date;let b=document.createElement("strong");b.textContent=x.score+" pt";let s=document.createElement("span");s.textContent=x.accuracy+"%";d.append(a,s,b);root.append(d);});}
+$("start").onclick=start;$("reset").onclick=reset;$("clear").onclick=()=>{if(confirm("このブラウザの記録を消去しますか？")){localStorage.removeItem("dojoScores");render();}};
+$("typing").addEventListener("input",e=>{if(!active)return;let v=e.target.value.toLowerCase();e.target.value="";for(const ch of v){if(!/[a-z]/.test(ch))continue;total++;if(ch===current[1][pos]){correct++;pos++;if(pos===current[1].length){score+=current[1].length*10+20;$("speech").textContent="やったね！正解！";next();}else draw();}else{errors++;$("speech").textContent="だいじょうぶ、次いこう！";}}stats();});
+render();stats();
+})();
+</script>
+</body>
+</html>
